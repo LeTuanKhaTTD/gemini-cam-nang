@@ -1,0 +1,136 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+import { SELF_CHECK_ITEMS, MUC8_SUMMARY } from '../data/muc8';
+---
+
+<GuideLayout
+  slug="tu-danh-gia"
+  eyebrow="Tự kiểm tra • Mục 8"
+  title="Tự kiểm tra: Tôi đã biết dùng Gemini chưa?"
+  readTime="1 phút kiểm tra"
+  description="Checklist 5 tiêu chí tự đánh giá khả năng sử dụng Gemini an toàn và hiệu quả."
+  banSeLamDuoc="Kiểm tra nhanh 5 kỹ năng quan trọng nhất trước khi áp dụng Gemini vào công việc hàng ngày."
+  nhoNhanh={MUC8_SUMMARY}
+  prev={{ href: '/lo-trinh-7-ngay/', label: 'Lộ trình 7 ngày (10 phút/ngày)' }}
+  next={{ href: '/bo-phan/', label: 'Thư viện prompt theo bộ phận' }}
+  trackRead={false}
+>
+  <section class="tracker-banner" aria-live="polite">
+    <div class="tracker-banner__top">
+      <strong class="tracker-banner__text" id="selfCheckProgressText">
+        Bạn đã đạt 0/5 tiêu chí
+      </strong>
+      <button type="button" class="tracker-reset-btn" id="resetSelfCheckBtn">
+        Đặt lại
+      </button>
+    </div>
+    <div class="tracker-bar-bg" aria-hidden="true">
+      <div class="tracker-bar-fill" id="selfCheckProgressFill"></div>
+    </div>
+    <p class="tracker-banner__sub">
+      Hãy tick vào từng dòng khi bạn tự tin làm được. Kết quả tự lưu trên trình duyệt.
+    </p>
+  </section>
+
+  <div class="checklist-wrap" id="selfCheckList">
+    {
+      SELF_CHECK_ITEMS.map((text, idx) => (
+        <label class="check-card" data-check-card={idx + 1}>
+          <input
+            type="checkbox"
+            class="check-card__input"
+            data-self-checkbox={idx + 1}
+          />
+          <span class="check-card__body">
+            <span class="check-card__num">Tiêu chí {idx + 1}</span>
+            <span class="check-card__text">{text}</span>
+          </span>
+        </label>
+      ))
+    }
+  </div>
+
+  <div class="celebration-box" id="selfCheckCongrats" hidden role="status" aria-live="polite">
+    <h2 style="margin: 0 0 8px; font-size: 1.3rem; color: var(--good-fg);">
+      🎉 Chúc mừng bạn! Đạt 5/5 tiêu chí!
+    </h2>
+    <p style="margin: 0 0 16px;">
+      Bạn đã hoàn thành đầy đủ Cẩm nang cơ bản và sẵn sàng sử dụng Gemini an toàn, hiệu quả vào
+      công việc hàng ngày tại nhà máy.
+    </p>
+    <div class="hero__actions">
+      <a href="/muc-6/" class="btn btn--primary">📋 Mở 10 prompt dùng ngay</a>
+      <a href="/" class="btn btn--secondary">🏠 Về Trang chủ</a>
+    </div>
+  </div>
+
+  <script is:inline>
+    (function () {
+      var KEY = 'camnang-selfcheck';
+      var boxes = Array.prototype.slice.call(document.querySelectorAll('[data-self-checkbox]'));
+      var progressText = document.getElementById('selfCheckProgressText');
+      var progressFill = document.getElementById('selfCheckProgressFill');
+      var congratsBox = document.getElementById('selfCheckCongrats');
+      var resetBtn = document.getElementById('resetSelfCheckBtn');
+
+      function loadChecks() {
+        try {
+          var raw = localStorage.getItem(KEY);
+          var arr = raw ? JSON.parse(raw) : [];
+          return Array.isArray(arr) ? arr : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveChecks(arr) {
+        try {
+          localStorage.setItem(KEY, JSON.stringify(arr));
+        } catch (e) {}
+      }
+
+      function render() {
+        var done = loadChecks();
+        boxes.forEach(function (cb) {
+          var id = Number(cb.getAttribute('data-self-checkbox'));
+          var isDone = done.indexOf(id) !== -1;
+          cb.checked = isDone;
+          var card = cb.closest('[data-check-card]');
+          if (card) card.classList.toggle('is-done', isDone);
+        });
+        var count = done.length;
+        if (progressText) {
+          progressText.textContent = 'Bạn đã đạt ' + count + '/5 tiêu chí';
+        }
+        if (progressFill) {
+          progressFill.style.width = Math.round((count / 5) * 100) + '%';
+        }
+        if (congratsBox) {
+          congratsBox.hidden = count < 5;
+        }
+      }
+
+      boxes.forEach(function (cb) {
+        cb.addEventListener('change', function () {
+          var id = Number(cb.getAttribute('data-self-checkbox'));
+          var done = loadChecks();
+          var idx = done.indexOf(id);
+          if (cb.checked && idx === -1) done.push(id);
+          if (!cb.checked && idx !== -1) done.splice(idx, 1);
+          done.sort(function (a, b) { return a - b; });
+          saveChecks(done);
+          render();
+        });
+      });
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          saveChecks([]);
+          render();
+        });
+      }
+
+      render();
+    })();
+  </script>
+</GuideLayout>

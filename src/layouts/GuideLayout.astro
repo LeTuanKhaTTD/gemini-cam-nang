@@ -25,7 +25,6 @@ interface Props {
   prev?: { href: string; label: string } | null;
   next?: { href: string; label: string } | null;
   trackRead?: boolean;
-  availableExtra?: string[];
 }
 
 const {
@@ -40,7 +39,6 @@ const {
   prev = null,
   next = null,
   trackRead = true,
-  availableExtra = [],
 } = Astro.props;
 
 const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
@@ -58,11 +56,10 @@ const iconMap = {
   description={description ?? banSeLamDuoc}
   nextHref={next ? next.href : '/'}
   nextLabel={next ? `Tiếp: ${next.label}` : 'Về Trang chủ →'}
-  availableExtra={availableExtra}
 >
   <div class:list={['guide-shell', { 'guide-shell--has-toc': hasToc }]}>
     <aside class="guide-sidebar" aria-label="Danh sách các mục trong cẩm nang">
-      <NavMenu currentPath={Astro.url.pathname} availableExtra={availableExtra} />
+      <NavMenu currentPath={Astro.url.pathname} />
     </aside>
 
     <article class="article-main">

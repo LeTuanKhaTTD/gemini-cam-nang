@@ -1,0 +1,141 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+import { ROADMAP_7_DAYS } from '../data/muc8';
+---
+
+<GuideLayout
+  slug="lo-trinh-7-ngay"
+  eyebrow="Thực hành • Mục 8"
+  title="Lộ trình 7 ngày (mỗi ngày 10 phút)"
+  readTime="Thực hành từng ngày"
+  description="Lộ trình 7 ngày thực hành Gemini mỗi ngày 10 phút có ô tick Đã làm lưu trên trình duyệt."
+  banSeLamDuoc="Làm quen và thành thạo Gemini từng bước nhỏ — mỗi ngày chỉ cần 10 phút."
+  prev={{ href: '/muc-8/', label: 'Mục 8: 10 câu hỏi thường gặp' }}
+  next={{ href: '/tu-danh-gia/', label: 'Checklist tự kiểm tra (5 ý)' }}
+  trackRead={false}
+>
+  <section class="tracker-banner" aria-live="polite">
+    <div class="tracker-banner__top">
+      <strong class="tracker-banner__text" id="daysProgressText">
+        Bạn đã hoàn thành 0/7 ngày
+      </strong>
+      <button type="button" class="tracker-reset-btn" id="resetDaysBtn">
+        Đặt lại
+      </button>
+    </div>
+    <div class="tracker-bar-bg" aria-hidden="true">
+      <div class="tracker-bar-fill" id="daysProgressFill"></div>
+    </div>
+    <p class="tracker-banner__sub">
+      Tiến độ được tự động lưu trên trình duyệt của bạn. Bấm vào ô <strong>Đã làm</strong> khi hoàn thành mỗi ngày.
+    </p>
+  </section>
+
+  <div class="days-list" id="daysList">
+    {
+      ROADMAP_7_DAYS.map((item) => (
+        <div class="day-card" data-day-card={item.day}>
+          <div class="day-card__head">
+            <span class="day-card__badge">Ngày {item.day}</span>
+            <label class="day-check-label">
+              <input
+                type="checkbox"
+                class="day-check-input"
+                data-day-checkbox={item.day}
+              />
+              <span class="day-check-text">Đã làm</span>
+            </label>
+          </div>
+          <p class="day-card__task">{item.task}</p>
+          <div class="day-card__foot">
+            <a href={item.relatedHref} class="day-card__link">
+              {item.relatedLabel} →
+            </a>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+
+  <div class="celebration-box" id="daysCompleteBox" hidden role="status" aria-live="polite">
+    <h2 style="margin: 0 0 8px; font-size: 1.25rem; color: var(--good-fg);">
+      🎉 Tuyệt vời! Bạn đã hoàn thành trọn vẹn lộ trình 7 ngày!
+    </h2>
+    <p style="margin: 0 0 14px;">
+      Hãy chuyển sang bước cuối cùng: làm <strong>Checklist tự kiểm tra 5 ý</strong> để xác nhận bạn đã sẵn sàng dùng Gemini hàng ngày.
+    </p>
+    <a href="/tu-danh-gia/" class="btn btn--primary">
+      Sang Checklist tự kiểm tra (5 ý) →
+    </a>
+  </div>
+
+  <script is:inline>
+    (function () {
+      var KEY = 'camnang-7days';
+      var boxes = Array.prototype.slice.call(document.querySelectorAll('[data-day-checkbox]'));
+      var progressText = document.getElementById('daysProgressText');
+      var progressFill = document.getElementById('daysProgressFill');
+      var completeBox = document.getElementById('daysCompleteBox');
+      var resetBtn = document.getElementById('resetDaysBtn');
+
+      function loadDays() {
+        try {
+          var raw = localStorage.getItem(KEY);
+          var arr = raw ? JSON.parse(raw) : [];
+          return Array.isArray(arr) ? arr : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveDays(arr) {
+        try {
+          localStorage.setItem(KEY, JSON.stringify(arr));
+        } catch (e) {}
+      }
+
+      function render() {
+        var done = loadDays();
+        boxes.forEach(function (cb) {
+          var d = Number(cb.getAttribute('data-day-checkbox'));
+          var isDone = done.indexOf(d) !== -1;
+          cb.checked = isDone;
+          var card = cb.closest('[data-day-card]');
+          if (card) card.classList.toggle('is-done', isDone);
+        });
+        var count = done.length;
+        if (progressText) {
+          progressText.textContent = 'Bạn đã hoàn thành ' + count + '/7 ngày';
+        }
+        if (progressFill) {
+          progressFill.style.width = Math.round((count / 7) * 100) + '%';
+        }
+        if (completeBox) {
+          completeBox.hidden = count < 7;
+        }
+      }
+
+      boxes.forEach(function (cb) {
+        cb.addEventListener('change', function () {
+          var d = Number(cb.getAttribute('data-day-checkbox'));
+          var done = loadDays();
+          var idx = done.indexOf(d);
+          if (cb.checked && idx === -1) done.push(d);
+          if (!cb.checked && idx !== -1) done.splice(idx, 1);
+          done.sort(function (a, b) { return a - b; });
+          saveDays(done);
+          render();
+        });
+      });
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          saveDays([]);
+          render();
+        });
+      }
+
+      render();
+    })();
+  </script>
+</GuideLayout>

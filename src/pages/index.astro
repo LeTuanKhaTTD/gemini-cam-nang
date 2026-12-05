@@ -1,22 +1,13 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { MUC_LIST } from '../lib/navigation';
-
-const liveEntries = await getCollection('muc');
-const liveSet = new Set(liveEntries.map((e) => e.data.slug));
-
-const hasMuc1 = liveSet.has('muc-1');
-const hasMuc6 = liveSet.has('muc-6');
-const startHref = hasMuc1 ? '/muc-1/' : '/muc-3/';
-const startLabel = hasMuc1 ? 'Bắt đầu từ Mục 1 →' : 'Xem bản mẫu Mục 3 →';
+import { MUC_LIST, EXTRA_PAGES } from '../lib/navigation';
 ---
 
 <BaseLayout
   title="Trang chủ"
   description="Tài liệu hướng dẫn thực hành nhanh sử dụng Gemini dành cho nhân viên nhà máy sản xuất giày."
-  nextHref={startHref}
-  nextLabel={startLabel}
+  nextHref="/muc-1/"
+  nextLabel="Bắt đầu từ Mục 1 →"
 >
   <div class="home-wrap">
     <section class="hero" aria-labelledby="heroTitle">
@@ -24,28 +15,20 @@ const startLabel = hasMuc1 ? 'Bắt đầu từ Mục 1 →' : 'Xem bản mẫu 
       <h1 id="heroTitle" class="hero__title">Cẩm nang Cơ bản Sử dụng Gemini</h1>
       <p class="hero__lead">
         Hướng dẫn thực hành nhanh cho nhân viên nhà máy sản xuất giày — mở là hiểu, làm theo từng
-        bước và sao chép prompt dùng ngay trong 5 phút.
+        bước và bấm một lần để sao chép prompt dùng ngay.
       </p>
 
       <div class="hero__actions">
-        <a href={startHref} class="btn btn--primary">
-          {hasMuc1 ? 'Bắt đầu từ Mục 1' : 'Xem bản chạy thử Mục 3'}
+        <a href="/muc-1/" class="btn btn--primary">
+          Bắt đầu từ Mục 1
           <span aria-hidden="true">→</span>
         </a>
         <a href="/muc-3/" class="btn btn--secondary">
           📎 Tôi muốn gửi file cho Gemini
         </a>
-        {
-          hasMuc6 ? (
-            <a href="/muc-6/" class="btn btn--secondary">
-              📋 Tìm prompt mẫu
-            </a>
-          ) : (
-            <a href="/muc-3/#3-3-ví-dụ-thực-tế-tại-nhà-máy-giày" class="btn btn--secondary">
-              📋 Xem prompt mẫu (Mục 3)
-            </a>
-          )
-        }
+        <a href="/muc-6/" class="btn btn--secondary">
+          📋 Tìm prompt mẫu
+        </a>
       </div>
 
       <div class="home-progress" aria-label="Tiến độ đọc cẩm nang">
@@ -62,34 +45,33 @@ const startLabel = hasMuc1 ? 'Bắt đầu từ Mục 1 →' : 'Xem bản mẫu 
       <h2 id="mucListHeading" class="section-heading">8 mục trong cẩm nang</h2>
       <div class="cards-grid">
         {
-          MUC_LIST.map((item) => {
-            const isLive = liveSet.has(item.slug);
-            return isLive ? (
-              <a
-                href={item.href}
-                class="muc-card"
-                data-track-slug={item.slug}
-              >
-                <div class="muc-card__top">
-                  <span class="muc-card__num">Mục {Number(item.num)}</span>
-                  <span class="muc-card__status">✓ Đã đọc</span>
-                </div>
-                <h3 class="muc-card__title">{item.title}</h3>
-                <p class="muc-card__desc">{item.shortDesc}</p>
-              </a>
-            ) : (
-              <div class="muc-card muc-card--soon" aria-disabled="true">
-                <div class="muc-card__top">
-                  <span class="muc-card__num">Mục {Number(item.num)}</span>
-                  <span style="font-size: 0.78rem; color: var(--fg-muted); font-weight: 600;">
-                    Đưa vào ở Bước 3
-                  </span>
-                </div>
-                <h3 class="muc-card__title">{item.title}</h3>
-                <p class="muc-card__desc">{item.shortDesc}</p>
+          MUC_LIST.map((item) => (
+            <a href={item.href} class="muc-card" data-track-slug={item.slug}>
+              <div class="muc-card__top">
+                <span class="muc-card__num">Mục {Number(item.num)}</span>
+                <span class="muc-card__status">✓ Đã đọc</span>
               </div>
-            );
-          })
+              <h3 class="muc-card__title">{item.title}</h3>
+              <p class="muc-card__desc">{item.shortDesc}</p>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <section aria-labelledby="extraHeading">
+      <h2 id="extraHeading" class="section-heading">Thực hành &amp; Khu vực mở rộng</h2>
+      <div class="cards-grid">
+        {
+          EXTRA_PAGES.map((item) => (
+            <a href={item.href} class="muc-card">
+              <div class="muc-card__top">
+                <span class="muc-card__num">Tiện ích</span>
+              </div>
+              <h3 class="muc-card__title">{item.title}</h3>
+              <p class="muc-card__desc">{item.shortDesc}</p>
+            </a>
+          ))
         }
       </div>
     </section>

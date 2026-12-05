@@ -17,15 +17,13 @@ interface Props {
   description?: string;
   nextHref?: string;
   nextLabel?: string;
-  availableExtra?: string[];
 }
 
 const {
   title,
   description = 'Tài liệu hướng dẫn thực hành nhanh sử dụng Gemini dành cho nhân viên nhà máy sản xuất giày.',
-  nextHref = '/muc-3/',
-  nextLabel = 'Xem Mục 3 mẫu →',
-  availableExtra = [],
+  nextHref = '/muc-1/',
+  nextLabel = 'Bắt đầu từ Mục 1 →',
 } = Astro.props;
 
 const fullTitle =
@@ -175,7 +173,7 @@ const currentPath = Astro.url.pathname;
         </button>
       </div>
       <div class="drawer-panel__body">
-        <NavMenu currentPath={currentPath} availableExtra={availableExtra} />
+        <NavMenu currentPath={currentPath} />
       </div>
     </aside>
 
@@ -454,12 +452,24 @@ const currentPath = Astro.url.pathname;
             return;
           }
 
+          function buildExcerpt(item, token) {
+            var raw = item.content || '';
+            var norm = stripVi(raw);
+            var pos = norm.indexOf(token);
+            if (pos === -1) return item.snippet || '';
+            var start = Math.max(0, pos - 40);
+            var end = Math.min(raw.length, pos + 110);
+            var piece = raw.slice(start, end).trim();
+            return (start > 0 ? '…' : '') + piece + (end < raw.length ? '…' : '');
+          }
+
           searchResults.innerHTML = matches
             .slice(0, 10)
             .map(function (m) {
               var it = m.item;
               var safeTitle = it.title.replace(/</g, '&lt;');
-              var safeSnippet = (it.snippet || '').replace(/</g, '&lt;');
+              var excerpt = buildExcerpt(it, tokens[0]) || it.snippet || '';
+              var safeSnippet = excerpt.replace(/</g, '&lt;');
               return (
                 '<a class="search-result-item" href="' +
                 it.href +

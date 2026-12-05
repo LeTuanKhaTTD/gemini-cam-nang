@@ -1,0 +1,30 @@
+---
+import { render } from 'astro:content';
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import { getActiveDepartments } from '../../lib/bo-phan';
+
+export async function getStaticPaths() {
+  const departments = await getActiveDepartments();
+  return departments.map((dept) => ({
+    params: { slug: dept.id },
+    props: { dept },
+  }));
+}
+
+const { dept } = Astro.props;
+const { Content, headings } = await render(dept);
+---
+
+<GuideLayout
+  slug={`bo-phan-${dept.id}`}
+  eyebrow="Prompt theo bộ phận"
+  title={dept.data.name}
+  description={dept.data.summary}
+  banSeLamDuoc={dept.data.summary}
+  headings={headings}
+  prev={{ href: '/bo-phan/', label: 'Danh sách bộ phận' }}
+  next={{ href: '/muc-6/', label: '10 prompt dùng chung' }}
+  trackRead={false}
+>
+  <Content />
+</GuideLayout>

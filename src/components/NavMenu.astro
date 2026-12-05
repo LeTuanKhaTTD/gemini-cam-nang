@@ -1,19 +1,12 @@
 ---
-import { getCollection } from 'astro:content';
 import { getActiveDepartments } from '../lib/bo-phan';
 import { MUC_LIST, EXTRA_PAGES } from '../lib/navigation';
 
 interface Props {
   currentPath: string;
-  availableSlugs?: string[];
-  availableExtra?: string[];
 }
 
-const { currentPath, availableSlugs, availableExtra } = Astro.props;
-const existingMuc = await getCollection('muc');
-const liveMucSet = new Set(availableSlugs ?? existingMuc.map((e) => e.data.slug));
-const liveExtraSet = new Set(availableExtra ?? []);
-
+const { currentPath } = Astro.props;
 const boPhanEntries = await getActiveDepartments();
 
 function normalizePath(p: string) {
@@ -37,29 +30,21 @@ const activePath = normalizePath(currentPath);
     </li>
     {
       MUC_LIST.map((item) => {
-        const isLive = liveMucSet.has(item.slug);
         const isActive = activePath === item.href;
         return (
           <li>
-            {isLive ? (
-              <a
-                href={item.href}
-                class:list={['nav-link', { 'nav-link--active': isActive }]}
-                data-track-slug={item.slug}
-                aria-current={isActive ? 'page' : undefined}
-              >
-                <span class="nav-link__num">{item.num}</span>
-                <span>{item.title}</span>
-                <span class="nav-link__done" aria-label="Đã đọc" title="Đã đọc">
-                  ✓
-                </span>
-              </a>
-            ) : (
-              <span class="nav-link" style="opacity: 0.52; cursor: not-allowed;" aria-disabled="true">
-                <span class="nav-link__num">{item.num}</span>
-                <span>{item.title} (Bước 3)</span>
+            <a
+              href={item.href}
+              class:list={['nav-link', { 'nav-link--active': isActive }]}
+              data-track-slug={item.slug}
+              aria-current={isActive ? 'page' : undefined}
+            >
+              <span class="nav-link__num">{item.num}</span>
+              <span>{item.title}</span>
+              <span class="nav-link__done" aria-label="Đã đọc" title="Đã đọc">
+                ✓
               </span>
-            )}
+            </a>
           </li>
         );
       })
@@ -72,23 +57,16 @@ const activePath = normalizePath(currentPath);
   <ul class="nav-list">
     {
       EXTRA_PAGES.map((item) => {
-        const isLive = liveExtraSet.has(item.slug);
         const isActive = activePath === item.href;
         return (
           <li>
-            {isLive ? (
-              <a
-                href={item.href}
-                class:list={['nav-link', { 'nav-link--active': isActive }]}
-                aria-current={isActive ? 'page' : undefined}
-              >
-                <span>{item.title}</span>
-              </a>
-            ) : (
-              <span class="nav-link" style="opacity: 0.52; cursor: not-allowed;" aria-disabled="true">
-                <span>{item.title} (Bước 4)</span>
-              </span>
-            )}
+            <a
+              href={item.href}
+              class:list={['nav-link', { 'nav-link--active': isActive }]}
+              aria-current={isActive ? 'page' : undefined}
+            >
+              <span>{item.title}</span>
+            </a>
           </li>
         );
       })

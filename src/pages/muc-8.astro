@@ -1,0 +1,155 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+import { MUC8_FAQ, MUC8_SUMMARY } from '../data/muc8';
+
+const headings = [
+  { depth: 2, slug: 'cau-hoi-thuong-gap', text: '10 câu hỏi thường gặp' },
+  { depth: 2, slug: 'buoc-tiep-theo', text: 'Thực hành 7 ngày & Tự kiểm tra' },
+];
+---
+
+<GuideLayout
+  slug="muc-8"
+  eyebrow="Mục 8 / 8"
+  title="Hỏi nhanh đáp gọn (10 câu hỏi thường gặp)"
+  readTime="3 phút đọc"
+  description="Tự xử lý 10 tình huống hay gặp và chuyển sang lộ trình 7 ngày, checklist tự đánh giá."
+  banSeLamDuoc="Tự xử lý 10 tình huống hay gặp và thành thạo Gemini sau 7 ngày."
+  nhoNhanh={MUC8_SUMMARY}
+  headings={headings}
+  prev={{ href: '/muc-7/', label: 'Mục 7: Dùng an toàn (3 quy tắc)' }}
+  next={{ href: '/lo-trinh-7-ngay/', label: 'Lộ trình 7 ngày (10 phút/ngày)' }}
+>
+  <h2 id="cau-hoi-thuong-gap">10 câu hỏi thường gặp</h2>
+
+  <div class="faq-toolbar">
+    <label for="faqFilterInput" class="skip-link">Lọc nhanh câu hỏi thường gặp</label>
+    <input
+      type="search"
+      id="faqFilterInput"
+      class="faq-filter-input"
+      placeholder="Lọc nhanh câu hỏi (gõ không dấu, VD: sai, file, lich su, sep...)"
+      autocomplete="off"
+    />
+    <button type="button" class="icon-btn" id="faqToggleAllBtn">
+      Mở tất cả
+    </button>
+  </div>
+
+  <p id="faqEmptyMsg" class="faq-empty" hidden>
+    Không có câu hỏi nào khớp từ khóa này. Thử từ ngắn hơn như <strong>file</strong>, <strong>sai</strong> hoặc <strong>mật khẩu</strong>.
+  </p>
+
+  <div class="faq-list" id="faqList">
+    {
+      MUC8_FAQ.map((item, idx) => (
+        <details
+          class="faq-item"
+          open={idx === 0}
+          data-faq-search={`${item.question} ${item.answer}`}
+        >
+          <summary class="faq-item__q">
+            <span class="faq-item__num">{item.id}</span>
+            <span class="faq-item__text">{item.question}</span>
+            <span class="faq-item__chev" aria-hidden="true">▾</span>
+          </summary>
+          <div class="faq-item__a">
+            <p>{item.answer}</p>
+          </div>
+        </details>
+      ))
+    }
+  </div>
+
+  <h2 id="buoc-tiep-theo">Thực hành 7 ngày &amp; Tự kiểm tra</h2>
+  <p>
+    Đọc xong phần hỏi đáp, bạn chuyển sang 2 công cụ thực hành tương tác bên dưới (tự lưu tiến độ
+    ngay trên trình duyệt của bạn):
+  </p>
+
+  <div class="cards-grid" style="margin-top: 16px;">
+    <a href="/lo-trinh-7-ngay/" class="muc-card">
+      <div class="muc-card__top">
+        <span class="muc-card__num">Thực hành</span>
+        <span class="tracker-pill" id="muc8DaysPill">0/7 ngày</span>
+      </div>
+      <h3 class="muc-card__title">🗓️ Lộ trình 7 ngày (mỗi ngày 10 phút)</h3>
+      <p class="muc-card__desc">
+        7 việc nhỏ làm thử từng ngày, bấm tick "Đã làm" để theo dõi tiến độ.
+      </p>
+    </a>
+
+    <a href="/tu-danh-gia/" class="muc-card">
+      <div class="muc-card__top">
+        <span class="muc-card__num">Tự kiểm tra</span>
+        <span class="tracker-pill" id="muc8CheckPill">0/5 ý</span>
+      </div>
+      <h3 class="muc-card__title">✅ Tự kiểm tra: Tôi đã biết dùng Gemini chưa?</h3>
+      <p class="muc-card__desc">
+        5 tiêu chí cốt lõi — hoàn thành đủ 5/5 là bạn đã sẵn sàng áp dụng vào công việc.
+      </p>
+    </a>
+  </div>
+
+  <script is:inline>
+    (function () {
+      function stripVi(s) {
+        return (s || '')
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/đ/g, 'd');
+      }
+
+      var input = document.getElementById('faqFilterInput');
+      var items = Array.prototype.slice.call(document.querySelectorAll('#faqList .faq-item'));
+      var emptyMsg = document.getElementById('faqEmptyMsg');
+      var toggleAllBtn = document.getElementById('faqToggleAllBtn');
+
+      if (input) {
+        input.addEventListener('input', function () {
+          var q = stripVi(input.value).trim();
+          var visible = 0;
+          items.forEach(function (el) {
+            var hay = stripVi(el.getAttribute('data-faq-search'));
+            var ok = !q || hay.indexOf(q) !== -1;
+            el.hidden = !ok;
+            if (ok) {
+              visible += 1;
+              if (q) el.open = true;
+            }
+          });
+          if (emptyMsg) emptyMsg.hidden = visible > 0;
+        });
+      }
+
+      if (toggleAllBtn) {
+        toggleAllBtn.addEventListener('click', function () {
+          var anyClosed = items.some(function (el) {
+            return !el.hidden && !el.open;
+          });
+          items.forEach(function (el) {
+            if (!el.hidden) el.open = anyClosed;
+          });
+          toggleAllBtn.textContent = anyClosed ? 'Thu gọn hết' : 'Mở tất cả';
+        });
+      }
+
+      // Sync quick badges for 7-day & 5-item checklist
+      try {
+        var daysRaw = localStorage.getItem('camnang-7days');
+        var daysArr = daysRaw ? JSON.parse(daysRaw) : [];
+        var daysPill = document.getElementById('muc8DaysPill');
+        if (daysPill && Array.isArray(daysArr)) {
+          daysPill.textContent = daysArr.length + '/7 ngày';
+        }
+        var chkRaw = localStorage.getItem('camnang-selfcheck');
+        var chkArr = chkRaw ? JSON.parse(chkRaw) : [];
+        var chkPill = document.getElementById('muc8CheckPill');
+        if (chkPill && Array.isArray(chkArr)) {
+          chkPill.textContent = chkArr.length + '/5 ý';
+        }
+      } catch (e) {}
+    })();
+  </script>
+</GuideLayout>

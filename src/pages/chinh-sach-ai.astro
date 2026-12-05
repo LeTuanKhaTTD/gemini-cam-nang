@@ -1,0 +1,37 @@
+---
+import GuideLayout from '../layouts/GuideLayout.astro';
+---
+
+<GuideLayout
+  slug="chinh-sach-ai"
+  eyebrow="Quy định nội bộ"
+  title="Chính sách AI của công ty"
+  description="Trang quy định sử dụng trí tuệ nhân tạo (AI) nội bộ công ty — sẽ được bổ sung chính thức sau."
+  prev={{ href: '/muc-7/', label: 'Mục 7: Dùng an toàn (3 quy tắc)' }}
+  next={{ href: '/', label: 'Về Trang chủ' }}
+  trackRead={false}
+>
+  <div class="callout callout--security" role="alert">
+    <div class="callout__label">⚠️ [BỔ SUNG SAU THEO QUY ĐỊNH NỘI BỘ]</div>
+    <div class="callout__body">
+      <p>
+        Trang này hiện đang để trống để Ban Lãnh đạo / Team OPEX / Pháp chế điền{' '}
+        <strong>Chính sách sử dụng AI chính thức của công ty</strong>.
+      </p>
+      <p>
+        Trong thời gian chờ ban hành văn bản chính thức, toàn thể nhân viên bắt buộc tuân thủ{' '}
+        <a href="/muc-7/"><strong>3 quy tắc vàng ở Mục 7 (Dùng an toàn)</strong></a>: không gửi bí
+        mật công ty, tên khách hàng, giá thành, mẫu giày chưa công bố hoặc dữ liệu cá nhân lên AI.
+      </p>
+    </div>
+  </div>
+
+  <h2>Khung nội dung dự kiến sẽ cập nhật</h2>
+  <ul>
+    <li><strong>1. Phạm vi áp dụng:</strong> Bộ phận và thiết bị nào được phép sử dụng công cụ AI.</li>
+    <li><strong>2. Tài khoản sử dụng:</strong> Quy định dùng tài khoản công ty cấp hay tài khoản cá nhân.</li>
+    <li><strong>3. Phân loại dữ liệu:</strong> Danh mục chi tiết dữ liệu được gửi, cần che và tuyệt đối cấm.</li>
+    <li><strong>4. Trách nhiệm kiểm duyệt:</strong> Quy định kiểm tra số liệu trước khi gửi khách hàng hoặc lưu hồ sơ.</li>
+    <li><strong>5. Đầu mối hỗ trợ:</strong> Người phụ trách giải đáp khi nhân viên không chắc một file có được phép gửi hay không.</li>
+  </ul>
+</GuideLayout>

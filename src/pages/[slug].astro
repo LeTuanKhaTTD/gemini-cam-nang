@@ -7,16 +7,26 @@ export async function getStaticPaths() {
   return entries.map((entry, idx) => {
     const prevEntry = idx > 0 ? entries[idx - 1] : null;
     const nextEntry = idx < entries.length - 1 ? entries[idx + 1] : null;
+    const nextLink = nextEntry
+      ? {
+          href: `/${nextEntry.data.slug}/`,
+          label: `Mục ${nextEntry.data.muc}: ${nextEntry.data.shortTitle}`,
+        }
+      : entry.data.muc === 7
+        ? { href: '/muc-8/', label: 'Mục 8: Hỏi nhanh đáp gọn (10 FAQ)' }
+        : null;
+
     return {
       params: { slug: entry.data.slug },
       props: {
         entry,
         prev: prevEntry
-          ? { href: `/${prevEntry.data.slug}/`, label: `Mục ${prevEntry.data.muc}: ${prevEntry.data.shortTitle}` }
+          ? {
+              href: `/${prevEntry.data.slug}/`,
+              label: `Mục ${prevEntry.data.muc}: ${prevEntry.data.shortTitle}`,
+            }
           : null,
-        next: nextEntry
-          ? { href: `/${nextEntry.data.slug}/`, label: `Mục ${nextEntry.data.muc}: ${nextEntry.data.shortTitle}` }
-          : null,
+        next: nextLink,
       },
     };
   });

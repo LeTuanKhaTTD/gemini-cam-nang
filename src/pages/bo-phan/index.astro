@@ -1,0 +1,115 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import { getActiveDepartments } from '../../lib/bo-phan';
+
+const departments = await getActiveDepartments();
+---
+
+<GuideLayout
+  slug="bo-phan"
+  eyebrow="Mở rộng theo đơn vị"
+  title="Thư viện prompt theo bộ phận"
+  description="Kho câu lệnh mẫu chuẩn hóa theo từng bộ phận: Tổ Cắt, Tổ May, QC, Kho, Văn phòng, IE..."
+  banSeLamDuoc="Tra cứu nhanh prompt mẫu riêng cho từng bộ phận (tự động cập nhật mỗi khi công ty bổ sung bộ phận mới)."
+  prev={{ href: '/muc-6/', label: 'Mục 6: 10 prompt dùng chung' }}
+  next={{ href: '/chinh-sach-ai/', label: 'Chính sách AI của công ty' }}
+  trackRead={false}
+>
+  {
+    departments.length > 0 ? (
+      <>
+        <p>Chọn bộ phận của bạn bên dưới để xem bảng công việc và sao chép prompt mẫu:</p>
+        <div class="cards-grid" style="margin: 20px 0 32px;">
+          {departments.map((dept) => (
+            <a href={`/bo-phan/${dept.id}/`} class="muc-card">
+              <div class="muc-card__top">
+                <span class="muc-card__num">Bộ phận</span>
+                {dept.data.updatedAt && (
+                  <span style="font-size: 0.78rem; color: var(--fg-muted);">
+                    Cập nhật: {dept.data.updatedAt}
+                  </span>
+                )}
+              </div>
+              <h3 class="muc-card__title">{dept.data.name}</h3>
+              <p class="muc-card__desc">{dept.data.summary}</p>
+            </a>
+          ))}
+        </div>
+      </>
+    ) : (
+      <section class="empty-state-card" aria-label="Trạng thái thư viện theo bộ phận">
+        <span class="empty-state-card__badge">ĐANG BỔ SUNG THEO TỪNG BỘ PHẬN</span>
+        <h2 style="margin: 10px 0 8px; font-size: 1.2rem; color: var(--fg); border: none; padding: 0;">
+          Chưa có bộ phận nào được đăng tải
+        </h2>
+        <p style="margin: 0 0 14px; color: var(--fg-muted);">
+          Trong lúc chờ bộ phận của bạn bổ sung mẫu riêng, hãy dùng ngay{' '}
+          <a href="/muc-6/"><strong>10 prompt dùng chung ở Mục 6</strong></a> hoặc{' '}
+          <a href="/muc-5/"><strong>Mẫu prompt trống ở Mục 5</strong></a>.
+        </p>
+      </section>
+    )
+  }
+
+  <h2>Khung chuẩn cho mỗi bộ phận</h2>
+  <p>
+    Mỗi bộ phận khi bổ sung sẽ trình bày theo đúng 6 cột thống nhất bên dưới để nhân viên mới nhìn
+    là áp dụng được ngay:
+  </p>
+
+  <div class="table-wrap">
+    <div class="table-scroll-hint" aria-hidden="true">← Vuốt ngang để xem đầy đủ 6 cột →</div>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Bộ phận</th>
+            <th>Công việc thường gặp</th>
+            <th>Prompt mẫu</th>
+            <th>File gửi kèm</th>
+            <th>Kết quả mong đợi</th>
+            <th>Lưu ý kiểm tra</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>VD: Tổ Cắt / May</td>
+            <td><em>[Bổ sung sau]</em></td>
+            <td><em>[Bổ sung sau]</em></td>
+            <td><em>[Bổ sung sau]</em></td>
+            <td><em>[Bổ sung sau]</em></td>
+            <td><em>[Bổ sung sau]</em></td>
+          </tr>
+          <tr>
+            <td>VD: QC / Kho</td>
+            <td><em>[Bổ sung sau]</em></td>
+            <td><em>[Bổ sung sau]</em></td>
+            <td><em>[Bổ sung sau]</em></td>
+            <td><em>[Bổ sung sau]</em></td>
+            <td><em>[Bổ sung sau]</em></td>
+          </tr>
+          <tr>
+            <td>VD: Văn phòng / IE</td>
+            <td><em>[Bổ sung sau]</em></td>
+            <td><em>[Bổ sung sau]</em></td>
+            <td><em>[Bổ sung sau]</em></td>
+            <td><em>[Bổ sung sau]</em></td>
+            <td><em>[Bổ sung sau]</em></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="callout callout--tip" role="note">
+    <div class="callout__label">💡 Dành cho quản trị viên (Team OPEX)</div>
+    <div class="callout__body">
+      <p>
+        Để thêm bộ phận mới: sao chép file mẫu <code>src/content/bo-phan/_mau-bo-phan.md</code>,
+        đổi tên bỏ dấu gạch dưới ở đầu (ví dụ <code>to-may.md</code>, <code>qc.md</code>,{' '}
+        <code>kho-vat-tu.md</code>) rồi điền nội dung. Khi build lại, menu bên trái và trang mục lục
+        này sẽ <strong>tự động cập nhật</strong> mà không cần sửa code.
+      </p>
+    </div>
+  </div>
+</GuideLayout>
