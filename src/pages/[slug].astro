@@ -1,0 +1,42 @@
+---
+import { getCollection, render } from 'astro:content';
+import GuideLayout from '../layouts/GuideLayout.astro';
+
+export async function getStaticPaths() {
+  const entries = (await getCollection('muc')).sort((a, b) => a.data.muc - b.data.muc);
+  return entries.map((entry, idx) => {
+    const prevEntry = idx > 0 ? entries[idx - 1] : null;
+    const nextEntry = idx < entries.length - 1 ? entries[idx + 1] : null;
+    return {
+      params: { slug: entry.data.slug },
+      props: {
+        entry,
+        prev: prevEntry
+          ? { href: `/${prevEntry.data.slug}/`, label: `Mục ${prevEntry.data.muc}: ${prevEntry.data.shortTitle}` }
+          : null,
+        next: nextEntry
+          ? { href: `/${nextEntry.data.slug}/`, label: `Mục ${nextEntry.data.muc}: ${nextEntry.data.shortTitle}` }
+          : null,
+      },
+    };
+  });
+}
+
+const { entry, prev, next } = Astro.props;
+const { Content, headings } = await render(entry);
+---
+
+<GuideLayout
+  slug={entry.data.slug}
+  eyebrow={`Mục ${entry.data.muc} / 8`}
+  title={entry.data.shortTitle}
+  readTime={entry.data.readTime}
+  description={entry.data.shortDesc}
+  banSeLamDuoc={entry.data.banSeLamDuoc}
+  nhoNhanh={entry.data.nhoNhanh}
+  headings={headings}
+  prev={prev}
+  next={next}
+>
+  <Content />
+</GuideLayout>

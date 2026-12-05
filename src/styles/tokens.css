@@ -1,0 +1,139 @@
+:root {
+  color-scheme: light;
+
+  /* Typography */
+  --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  /* Surfaces & Neutrals (Light Mode - Default) */
+  --bg: #F8FAFC;
+  --bg-subtle: #F1F5F9;
+  --surface: #FFFFFF;
+  --surface-hover: #F8FAFC;
+  --border: #E2E8F0;
+  --border-strong: #CBD5E1;
+
+  /* Text */
+  --fg: #0F172A;
+  --fg-body: #1E293B;
+  --fg-muted: #475569;
+
+  /* Primary (Xanh Xưởng) */
+  --primary: #1D4ED8;
+  --primary-hover: #1E40AF;
+  --primary-link: #1D4ED8;
+  --primary-fg: #FFFFFF;
+  --primary-soft: #EFF6FF;
+  --primary-border: #93C5FD;
+  --primary-text: #1E3A8A;
+
+  /* Warm Amber (Nhớ nhanh / Lưu ý) */
+  --amber-bg: #FFFBEB;
+  --amber-border: #D97706;
+  --amber-border-soft: #FCD34D;
+  --amber-fg: #78350F;
+  --amber-badge: #B45309;
+
+  /* Tip (Mẹo) */
+  --tip-bg: #EFF6FF;
+  --tip-border: #2563EB;
+  --tip-fg: #1E3A8A;
+
+  /* Good (✅ Đạt / Được gửi) */
+  --good-bg: #F0FDF4;
+  --good-border: #15803D;
+  --good-border-soft: #86EFAC;
+  --good-fg: #166534;
+
+  /* Bad / Security (❌ Cấm / Cảnh báo bảo mật) */
+  --bad-bg: #FEF2F2;
+  --bad-border: #DC2626;
+  --bad-border-soft: #FCA5A5;
+  --bad-fg: #991B1B;
+
+  /* Prompt Block (High-contrast slate card in both modes) */
+  --prompt-bg: #0F172A;
+  --prompt-head: #1E293B;
+  --prompt-border: #334155;
+  --prompt-fg: #F8FAFC;
+  --prompt-muted: #CBD5E1;
+  --prompt-slot-bg: rgba(251, 191, 36, 0.22);
+  --prompt-slot-fg: #FDE68A;
+  --prompt-slot-border: rgba(251, 191, 36, 0.45);
+
+  /* Placeholder Box */
+  --placeholder-bg: #F1F5F9;
+  --placeholder-border: #94A3B8;
+
+  /* Shadows & Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.07);
+  --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.14);
+
+  /* Layout metrics */
+  --header-h: 60px;
+  --mobile-bar-h: 64px;
+  --sidebar-w: 272px;
+  --toc-w: 224px;
+  --content-max: 760px;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #0B0F17;
+  --bg-subtle: #111723;
+  --surface: #131A26;
+  --surface-hover: #1A2333;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.18);
+
+  --fg: #F1F5F9;
+  --fg-body: #E2E8F0;
+  --fg-muted: #94A3B8;
+
+  --primary: #2563EB;
+  --primary-hover: #3B82F6;
+  --primary-link: #60A5FA;
+  --primary-fg: #FFFFFF;
+  --primary-soft: rgba(37, 99, 235, 0.15);
+  --primary-border: rgba(96, 165, 250, 0.35);
+  --primary-text: #BFDBFE;
+
+  --amber-bg: #261B0A;
+  --amber-border: #F59E0B;
+  --amber-border-soft: rgba(245, 158, 11, 0.35);
+  --amber-fg: #FDE68A;
+  --amber-badge: #FBBF24;
+
+  --tip-bg: rgba(37, 99, 235, 0.14);
+  --tip-border: #60A5FA;
+  --tip-fg: #DBEAFE;
+
+  --good-bg: #0C2317;
+  --good-border: #22C55E;
+  --good-border-soft: rgba(74, 222, 128, 0.3);
+  --good-fg: #BBF7D0;
+
+  --bad-bg: #2B1115;
+  --bad-border: #EF4444;
+  --bad-border-soft: rgba(248, 113, 113, 0.35);
+  --bad-fg: #FECACA;
+
+  --prompt-bg: #070A10;
+  --prompt-head: #111827;
+  --prompt-border: rgba(255, 255, 255, 0.12);
+  --prompt-fg: #F8FAFC;
+  --prompt-muted: #CBD5E1;
+
+  --placeholder-bg: #111827;
+  --placeholder-border: #475569;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.65);
+}

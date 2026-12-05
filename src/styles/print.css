@@ -1,0 +1,89 @@
+@media print {
+  @page {
+    margin: 16mm;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    padding-bottom: 0 !important;
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+
+  .skip-link,
+  .read-progress,
+  .site-header,
+  .guide-sidebar,
+  .guide-toc-desktop,
+  .mobile-toc,
+  .mobile-bottom-bar,
+  .drawer-backdrop,
+  .drawer-panel,
+  .prompt-card__copy,
+  .read-toggle-box,
+  .pager,
+  .table-scroll-hint,
+  .guide-figure__zoom {
+    display: none !important;
+  }
+
+  .guide-shell {
+    display: block !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .article-main {
+    max-width: 100% !important;
+  }
+
+  .goal-card,
+  .summary-card,
+  .callout,
+  .prompt-card,
+  .img-placeholder,
+  .table-wrap {
+    break-inside: avoid;
+    box-shadow: none !important;
+  }
+
+  .prompt-card {
+    background: #F8FAFC !important;
+    border: 1.5px solid #334155 !important;
+  }
+
+  .prompt-card__head {
+    background: #E2E8F0 !important;
+    border-bottom: 1px solid #334155 !important;
+  }
+
+  .prompt-card__badge {
+    color: #0F172A !important;
+  }
+
+  .prompt-card__code {
+    color: #0F172A !important;
+  }
+
+  .prompt-slot {
+    background: #FEF3C7 !important;
+    color: #78350F !important;
+    border: 1px solid #D97706 !important;
+  }
+
+  .table-scroll {
+    overflow: visible !important;
+  }
+
+  .prose table.data-table {
+    min-width: 0 !important;
+  }
+
+  .site-footer {
+    border-top: 1px solid #CBD5E1 !important;
+    background: transparent !important;
+    color: #334155 !important;
+    padding: 12px 0 0 !important;
+  }
+}
