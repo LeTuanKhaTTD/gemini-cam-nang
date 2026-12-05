@@ -1448,12 +1448,16 @@ a:hover {
 }
 
 .mobile-bar-btn--next {
+  min-width: 0;
   background: var(--primary);
   color: var(--primary-fg);
   border: 1px solid var(--primary);
-  white-space: nowrap;
+}
+
+.mobile-bar-btn--next span {
   overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* Mobile Drawer */

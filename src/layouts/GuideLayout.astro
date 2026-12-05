@@ -49,13 +49,18 @@ const iconMap = {
   tip: '💡',
   cross: '❌',
 };
+const mobileNextLabel = next
+  ? next.label.match(/^Mục \d+/)
+    ? `Tiếp: ${next.label.match(/^Mục \d+/)![0]} →`
+    : 'Mục tiếp theo →'
+  : 'Về Trang chủ →';
 ---
 
 <BaseLayout
   title={title}
   description={description ?? banSeLamDuoc}
   nextHref={next ? next.href : '/'}
-  nextLabel={next ? `Tiếp: ${next.label}` : 'Về Trang chủ →'}
+  nextLabel={mobileNextLabel}
 >
   <div class:list={['guide-shell', { 'guide-shell--has-toc': hasToc }]}>
     <aside class="guide-sidebar" aria-label="Danh sách các mục trong cẩm nang">
